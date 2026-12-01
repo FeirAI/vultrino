@@ -287,7 +287,7 @@ event.
 | Method | Path | Body / result |
 |--------|------|---------------|
 | `POST` | `/api/v1/tokens` | `201 { token, warning, metadata }` — **plaintext shown once**. |
-| `POST` | `/api/v1/tokens/{id}/revoke` | `200 { revoked: true, metadata }` / `404 token_not_found`. |
+| `POST` | `/api/v1/tokens/{id}/revoke` | `200 { revoked: true, metadata }` / `404 token_not_found`. Refuses new calls with the token. It does not cancel a held action the token requested: once approved, that action still runs. Halt the agent to stop it. |
 
 `TokenCreateRequest`:
 

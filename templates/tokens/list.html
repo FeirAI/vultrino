@@ -93,7 +93,7 @@ function copyToken() {
                 <td class="cell-actions">
                     {% if !token.revoked %}
                     <form action="/tokens/{{ token.id }}/revoke" method="post" class="inline-form"
-                          onsubmit="return confirm('Revoke this use token?')">
+                          onsubmit="return confirm('Revoke this use token? New calls with it are refused at once. This is not a stop: a held action this token requested still runs once it is approved. To stop an agent, halt it.')">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
                         <button type="submit" class="btn-icon btn-danger" title="Revoke">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

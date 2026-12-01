@@ -87,7 +87,7 @@ function copyKey() {
                 <td>{{ key.last_used }}</td>
                 <td class="cell-actions">
                     <form action="/keys/{{ key.id }}/revoke" method="post" class="inline-form"
-                          onsubmit="return confirm('Are you sure you want to revoke this API key?')">
+                          onsubmit="return confirm('Are you sure you want to revoke this API key? New calls with it are refused at once. This is not a stop: a held action this key requested still runs once it is approved. To stop an agent, halt it.')">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
                         <button type="submit" class="btn-icon btn-danger" title="Revoke">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
