@@ -2,6 +2,12 @@
 
 When an agent misbehaves you need to **stop it now**, not at the end of its run. Vultrino's halt is a layered kill switch with a deliberately-documented set of *achievable* semantics — it does not pretend to preempt work a harness gives it no way to preempt.
 
+## Revoking a token is not a halt
+
+Revoking a use token (CLI, admin UI or `POST /api/v1/tokens/{id}/revoke`) refuses every new call that presents it. It does **not** cancel a held action the token requested. Once that action is approved, before or after the revoke, it still runs: the stored one-shot approval is the authority to run it, not the token. This is deliberate. Tokens expire and are rotated all the time, routine rotation retires the old token through the same revoke call, and an approval has to outlive the token that asked for it.
+
+A halt does stop that work. An approval records the halt state it was admitted under, and the claim to execute refuses an agent that was halted after the approval was admitted, even if the halt has been lifted since. So when the goal is to stop an agent, halt it.
+
 ## Halting an agent
 
 ```bash

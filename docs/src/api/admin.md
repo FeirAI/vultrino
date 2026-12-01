@@ -67,9 +67,16 @@ process** synchronously.
 > **Cross-process propagation.** Other long-running processes that share the
 > same vault (notably the MCP server) reload policies on a periodic refresh
 > (default 5s), so an admin push reaches them within that window — not
-> instantly. For an **immediate** kill, revoke the use token instead: token
+> instantly. To cut off **new calls** immediately, revoke the use token instead: token
 > revocation is storage-authoritative and re-checked under the lock on every
 > gated call, so it takes effect on the very next call in every process.
+>
+> **Revoking a token is not a stop.** A held action that the token requested is
+> not cancelled: once it is approved (before or after the revoke) it still runs,
+> because the stored one-shot approval is the authority to run it, not the token.
+> Tokens are also revoked routinely when they are rotated, so a revoke cannot
+> mean "stop". To stop an agent, including its approved work that has not started,
+> halt it: see [Kill Switches & Halt](../guides/kill-halt.md).
 
 | Method | Path | Body | Result |
 |--------|------|------|--------|
@@ -86,7 +93,7 @@ with `400` rather than silently never matching.
 | Method | Path | Body | Result |
 |--------|------|------|--------|
 | `POST` | `/api/v1/tokens` | `{name, credential_scope, action_scope?, max_uses?, require_approval?, expires_in_secs?}` | `201 {token, metadata}` — plaintext shown **once** |
-| `POST` | `/api/v1/tokens/{id}/revoke` | — | `200 {revoked, metadata}` / `404` |
+| `POST` | `/api/v1/tokens/{id}/revoke` | — | `200 {revoked, metadata}` / `404`. Refuses new calls with the token; does not cancel held actions it requested (halt the agent for that). |
 
 ### Roles
 

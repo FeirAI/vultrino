@@ -58,6 +58,8 @@ vultrino token revoke <id>      # immediately disable a token
 
 Tokens are also listed and revocable in the **Use Tokens** page of the web admin UI.
 
+**Revoking a token is not a stop.** New calls with the token are refused at once, but a held action that the token requested is not cancelled: once it is approved, it still runs. To stop an agent, including approved work that has not started, [halt it](kill-halt.md).
+
 ## Relationship to approvals
 
 Add `--require-approval` to make a token's writes pause for a human (`GET` and `HEAD` requests are not gated by this flag). The use is consumed when the approval is opened, not when the approved action runs: a denial, an expiry or a later failure does not give it back, so a `--uses 1` token can open at most one approval. Approved execution does not consume or depend on the bearer token again. See [Action Approvals](./action-approvals.md).
